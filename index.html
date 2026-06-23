@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TODOリスト</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-pink-200 w-full min-h-screen p-6">
+    <h1 class="text-4xl text-center font-bold text-rose-900 mb-8">TODOリスト</h1>
+    
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- カード1 -->
+        <div class="card bg-white rounded-lg shadow-lg p-4">
+            <input type="text" placeholder="フォルダ名を入力・・・" class="card-name w-full px-3 py-2 mb-4 rounded border border-gray-300 focus:outline-none focus:ring-1 focus:ring-black font-bold text-lg">
+            <div class="flex gap-2 mb-4">
+                <input type="text" placeholder="タスクを入力・・・" class="todo-input flex-1 rounded px-3 py-2 shadow-md focus:outline-none focus:ring-2 focus:ring-pink-500">
+                <button class="add-btn bg-rose-800 text-white font-bold px-4 py-2 rounded hover:bg-rose-900 transition">追加</button>
+            </div>
+            <ul class="todo-list space-y-2"></ul>
+        </div>
+
+        <!-- カード2 -->
+        <div class="card bg-white rounded-lg shadow-lg p-4">
+            <input type="text" placeholder="フォルダ名を入力・・・" class="card-name w-full px-3 py-2 mb-4 rounded border border-gray-300 focus:outline-none focus:ring-1 focus:ring-black font-bold text-lg">
+            <div class="flex gap-2 mb-4">
+                <input type="text" placeholder="タスクを入力・・・" class="todo-input flex-1 rounded px-3 py-2 shadow-md focus:outline-none focus:ring-2 focus:ring-pink-500">
+                <button class="add-btn bg-rose-800 text-white font-bold px-4 py-2 rounded hover:bg-rose-900 transition">追加</button>
+            </div>
+            <ul class="todo-list space-y-2"></ul>
+        </div>
+
+        <!-- カード3 -->
+        <div class="card bg-white rounded-lg shadow-lg p-4">
+            <input type="text" placeholder="フォルダ名を入力・・・" class="card-name w-full px-3 py-2 mb-4 rounded border border-gray-300 focus:outline-none focus:ring-1 focus:ring-black font-bold text-lg">
+            <div class="flex gap-2 mb-4">
+                <input type="text" placeholder="タスクを入力・・・" class="todo-input flex-1 rounded px-3 py-2 shadow-md focus:outline-none focus:ring-2 focus:ring-pink-500">
+                <button class="add-btn bg-rose-800 text-white font-bold px-4 py-2 rounded hover:bg-rose-900 transition">追加</button>
+            </div>
+            <ul class="todo-list space-y-2"></ul>
+        </div>
+    </div>
+
+    <script>
+        // 各カードのボタンにイベントリスナーを付ける
+        document.querySelectorAll(".add-btn").forEach((button) => {
+            console.log("add-btn found", button);
+            button.addEventListener("click", () => {
+                console.log("add button clicked", button);
+                const card = button.closest(".card");
+                const todoInput = card.querySelector(".todo-input");
+                const todoList = card.querySelector(".todo-list");
+                const text = todoInput.value;
+                console.log("todo input value", text);
+
+                if (text === ""){
+                    alert("タスクを入力してください");
+                    return;
+                }
+
+                const item = document.createElement("li");
+                item.className = "flex items-center bg-gray-50 rounded px-3 py-2";
+
+                const span = document.createElement("span");
+                span.textContent = text;
+                span.className = "flex-1";
+
+                const buttonGroup = document.createElement("div");
+                buttonGroup.className = "flex gap-2";
+
+                const doneBtn = document.createElement("button");
+                doneBtn.textContent = "完了";
+                doneBtn.className = "text-sm bg-green-900 text-white px-3 py-1 rounded hover:bg-green-700 transition";
+
+                doneBtn.addEventListener("click", () => {
+                    span.classList.toggle("line-through");
+                    span.classList.toggle("text-gray-400");
+                });
+
+                const deleteBtn = document.createElement("button");
+                deleteBtn.textContent = "削除";
+                deleteBtn.className = "text-sm bg-blue-900 text-white px-3 py-1 rounded hover:bg-blue-700 transition";
+
+                deleteBtn.addEventListener("click", () => {
+                    item.remove();
+                });
+
+                buttonGroup.appendChild(doneBtn);
+                buttonGroup.appendChild(deleteBtn);
+                item.appendChild(span);
+                item.appendChild(buttonGroup);
+                todoList.appendChild(item);
+                console.log("item appended", item);
+
+                todoInput.value = "";
+            });
+        });
+    </script>
+</body>
+</html>
